@@ -1,0 +1,19 @@
+{
+  // Checagem de tipos "em tempo de compilação" para JavaScript puro via JSDoc.
+  // Não gera arquivos: `npm run typecheck` falha se houver erro de tipo.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.js", "public/js/**/*.js", "test/**/*.js"]
+}

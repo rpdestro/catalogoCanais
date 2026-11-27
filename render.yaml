@@ -1,0 +1,43 @@
+# Blueprint do Render: New + > Blueprint > selecione este repositório.
+services:
+  - type: web
+    name: catalogo-novidestro
+    runtime: node
+    plan: free
+    region: oregon
+    # --include=dev: NODE_ENV=production também vale no build e pularia o TypeScript usado no check
+    buildCommand: npm install --include=dev && npm run check
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20.18.1"
+      - key: TMDB_REGION
+        value: BR
+      - key: TMDB_LANGUAGE
+        value: pt-BR
+      - key: MONGODB_DB
+        value: novidestro
+      - key: MAIL_FROM_NAME
+        value: Catálogo NoviDestro
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JOB_TOKEN
+        generateValue: true
+      # Preencher no painel do Render (não versionar segredos):
+      - key: APP_URL
+        sync: false
+      - key: TMDB_TOKEN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_EMAIL
+        sync: false

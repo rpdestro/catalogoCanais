@@ -1,0 +1,20 @@
+INSTRUÇÕES:
+- Atue como um programador fullstack senior e desenvolva uma aplicação web que vasculhe os catálogos de streamings como
+netflix, prime, looke, AMC, HBO com buscas diárias sobre lançamentos, títulos que entraram e saíram dos catálogos e prévias de lançamentos.
+- o nome da aplicação a ser exibida é "Catálogo NoviDestro"
+- ao surgir novidades aos catálogos, um email deve ser enviado ao usuário cadastrado
+- Tecnologias a serem utilizadas: HTML5, CSS e JS.
+- A aplicação deve ser hospedada na plataforma "render", onde já existe uma conta criada.
+- A tela principal da aplicação deve seguir uma interface moderna, coloquei um modelo anexo
+- construir um código modular, organizado, de fácil manutenção e com estrutura para testes em tempo de compilação
+- Tela de títulos mais vistos por plataforma
+- Tela de lançamentos das plataformas
+
+CADASTROS:
+- menu de configurações, para cadastro de usuários e posterior inserção de regras
+	* cadastro de usuários e e-mails  
+	* futuras configurações adicionais
+	* permitir login com conta gmail do usuário
+
+INSTRUÇÕES:
+- no decorrer da codificação, tirar dúvidas e fazer perguntas para irmos construindo o código da melhor forma possível
