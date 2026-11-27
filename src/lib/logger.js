@@ -6,7 +6,9 @@
 
 /** @param {Level} level @param {string} msg @param {Record<string, unknown>} [extra] */
 function write(level, msg, extra) {
-  if (process.env.NODE_ENV === 'test' && level !== 'error') return;
+  // Durante `node --test` (que define NODE_TEST_CONTEXT) os testes simulam falhas de propósito;
+  // não poluir a saída do build com erros que não são reais. DEBUG_TEST_LOGS=1 reativa.
+  if ((process.env.NODE_TEST_CONTEXT || process.env.NODE_ENV === 'test') && !process.env.DEBUG_TEST_LOGS) return;
   const line = JSON.stringify({ t: new Date().toISOString(), level, msg, ...extra });
   if (level === 'error' || level === 'warn') console.error(line);
   else console.log(line);
