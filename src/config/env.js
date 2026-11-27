@@ -32,7 +32,8 @@ export function loadConfig(env = process.env) {
   const config = {
     port,
     isProduction,
-    appUrl: (env.APP_URL || `http://localhost:${port}`).replace(/\/$/, ''),
+    // RENDER_EXTERNAL_URL é definido automaticamente pelo Render.
+    appUrl: (env.APP_URL || env.RENDER_EXTERNAL_URL || `http://localhost:${port}`).replace(/\/$/, ''),
     tmdb: {
       token: env.TMDB_TOKEN || '',
       region: env.TMDB_REGION || 'BR',

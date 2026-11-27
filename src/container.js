@@ -28,7 +28,16 @@ export async function buildContainer(config) {
 
   const mockSource = config.demoMode ? createMockSource() : null;
   const source = mockSource || createTmdbClient(config.tmdb);
-  if (mockSource) logger.warn('Modo demonstração: TMDB_TOKEN não definido, usando dados fictícios');
+  if (mockSource) {
+    logger.warn('Modo demonstração: TMDB_TOKEN não definido, usando dados fictícios');
+    if (config.mongo.uri) {
+      // Catálogo fictício fica só em memória: se fosse gravado no banco, a primeira busca
+      // real veria todos os títulos de verdade como "novidades" e os fictícios como "saídas".
+      const demo = createMemoryRepositories();
+      repos = { ...repos, catalog: demo.catalog, changes: demo.changes, jobRuns: demo.jobRuns };
+      logger.warn('Modo demonstração: catálogo fictício em memória; só os usuários vão para o MongoDB');
+    }
+  }
 
   const mailer =
     config.mail.brevoApiKey && config.mail.fromEmail
