@@ -66,9 +66,10 @@ export function authRoutes({ auth, config }) {
     '/google',
     limiter,
     asyncHandler(async (req, res) => {
-      const { user, token } = await auth.loginWithGoogle(
-        requireString(req.body?.credential, 'credential', { max: 5000 }),
-      );
+      // credential = ID token do botão; accessToken = seletor "Entrar com outra conta Google".
+      const { user, token } = req.body?.accessToken
+        ? await auth.loginWithGoogle(requireString(req.body.accessToken, 'accessToken', { max: 5000 }), 'access')
+        : await auth.loginWithGoogle(requireString(req.body?.credential, 'credential', { max: 5000 }), 'id');
       setSession(res, token);
       res.json({ user: publicUser(user) });
     }),

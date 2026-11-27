@@ -31,8 +31,23 @@ export function renderLogin(el, ctx) {
   };
 
   const googleSlot = h('div', { class: 'auth__google' });
+  // O botão do Google mostra a última conta usada no navegador; este link abre o seletor de contas.
+  const otherAccount = h(
+    'button',
+    {
+      class: 'auth__link',
+      type: 'button',
+      onClick: () => {
+        error.textContent = '';
+        chooseGoogleAccount(/** @type {string} */ (config?.googleClientId), (accessToken) =>
+          api.loginGoogleAccessToken(accessToken).then(onLoggedIn, onError),
+        ).catch(onError);
+      },
+    },
+    'Entrar com outra conta Google',
+  );
   const googleBlock = config?.googleClientId
-    ? [googleSlot, h('div', { class: 'auth__divider' }, needsSetup ? 'ou crie com senha' : 'ou entre com e-mail')]
+    ? [googleSlot, otherAccount, h('div', { class: 'auth__divider' }, needsSetup ? 'ou crie com senha' : 'ou entre com e-mail')]
     : [];
 
   /** @type {HTMLFormElement} */
@@ -118,9 +133,29 @@ async function renderGoogleButton(slot, clientId, onCredential) {
       client_id: clientId,
       callback: (/** @type {{ credential: string }} */ r) => onCredential(r.credential),
       ux_mode: 'popup',
+      auto_select: false,
     });
     google.accounts.id.renderButton(slot, { theme: 'filled_black', size: 'large', shape: 'rectangular', text: 'signin_with', locale: 'pt-BR', width: 320 });
   } catch (err) {
     slot.textContent = err instanceof Error ? err.message : 'Login do Google indisponível.';
   }
+}
+
+/**
+ * Abre o seletor de contas do Google (sempre pergunta qual conta usar) e devolve um access token.
+ * @param {string} clientId
+ * @param {(accessToken: string) => void} onToken
+ */
+async function chooseGoogleAccount(clientId, onToken) {
+  await loadGsi();
+  const google = /** @type {any} */ (window).google;
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: clientId,
+    scope: 'openid email profile',
+    prompt: 'select_account',
+    callback: (/** @type {{ access_token?: string, error?: string }} */ r) => {
+      if (r.access_token) onToken(r.access_token);
+    },
+  });
+  client.requestAccessToken();
 }

@@ -52,6 +52,15 @@ describe('API', () => {
     assert.equal(r.status, 200);
     assert.equal(r.body.user.role, 'user');
 
+    // Seletor "Entrar com outra conta Google" manda access token em vez de ID token.
+    const other = app.client();
+    r = await other('/api/auth/google', { method: 'POST', body: { accessToken: 'fake-access' } });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.user.email, 'convidado@gmail.com');
+    assert.deepEqual(app.googleCalls.at(-1), ['fake-access', 'access']);
+    r = await other('/api/auth/google', { method: 'POST', body: {} });
+    assert.equal(r.status, 400, 'sem credential nem accessToken');
+
     // Usuário comum: edita as próprias preferências, mas não administra.
     r = await guest('/api/users/me', {
       method: 'PATCH',

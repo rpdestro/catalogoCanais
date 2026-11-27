@@ -44,6 +44,8 @@ function renderUser() {
         onClick: async () => {
           try {
             await api.logout();
+            // Impede que o Google entre de novo sozinho com a mesma conta.
+            /** @type {any} */ (window).google?.accounts?.id?.disableAutoSelect();
             store.set({ user: null });
             navigate('/');
           } catch (err) {

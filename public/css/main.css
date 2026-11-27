@@ -1004,6 +1004,24 @@ fieldset.field {
   min-height: 44px;
 }
 
+.auth__link {
+  display: block;
+  margin: 10px auto 0;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth__link:hover,
+.auth__link:focus-visible {
+  color: #fff;
+}
+
 .auth__box .btn {
   width: 100%;
   padding: 13px;

@@ -13,7 +13,10 @@ import { HttpError, badRequest, unauthorized } from '../lib/http-error.js';
  * @typedef {import('../domain/types.js').User} User
  * @typedef {import('../repositories/index.js').UserRepository} UserRepository
  * @typedef {{ email: string, emailVerified: boolean, name: string, picture: string | null }} GoogleProfile
- * @typedef {(idToken: string) => Promise<GoogleProfile>} GoogleVerifier
+ * @typedef {'id' | 'access'} GoogleTokenKind
+ *   id: ID token do botão "Fazer login com o Google";
+ *   access: access token do seletor de contas ("Entrar com outra conta Google").
+ * @typedef {(token: string, kind?: GoogleTokenKind) => Promise<GoogleProfile>} GoogleVerifier
  */
 
 export const SESSION_COOKIE = 'nd_session';
@@ -27,8 +30,26 @@ const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 export async function createGoogleVerifier(clientId) {
   const { OAuth2Client } = await import('google-auth-library');
   const client = new OAuth2Client(clientId);
-  return async (idToken) => {
-    const ticket = await client.verifyIdToken({ idToken, audience: clientId });
+  return async (token, kind = 'id') => {
+    if (kind === 'access') {
+      // O access token precisa ter sido emitido para o NOSSO client ID (evita token de outro app).
+      const info = await client.getTokenInfo(token);
+      if (info.aud !== clientId && /** @type {any} */ (info).azp !== clientId) {
+        throw unauthorized('Token do Google emitido para outro aplicativo.');
+      }
+      if (!info.email) throw unauthorized('Token do Google sem e-mail.');
+      const res = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const p = res.ok ? /** @type {{ name?: string, picture?: string }} */ (await res.json()) : {};
+      return {
+        email: info.email,
+        emailVerified: Boolean(info.email_verified),
+        name: p.name || info.email,
+        picture: p.picture || null,
+      };
+    }
+    const ticket = await client.verifyIdToken({ idToken: token, audience: clientId });
     const p = ticket.getPayload();
     if (!p?.email) throw unauthorized('Token do Google sem e-mail.');
     return {
@@ -107,10 +128,10 @@ export function createAuthService({ users, jwtSecret, adminEmails, verifyGoogle 
       return { user: updated, token: issueToken(updated) };
     },
 
-    /** @param {string} idToken */
-    async loginWithGoogle(idToken) {
+    /** @param {string} token @param {GoogleTokenKind} [kind] */
+    async loginWithGoogle(token, kind = 'id') {
       if (!verifyGoogle) throw new HttpError(503, 'Login com Google não configurado (GOOGLE_CLIENT_ID).');
-      const profile = await verifyGoogle(idToken).catch((err) => {
+      const profile = await verifyGoogle(token, kind).catch((err) => {
         throw err instanceof HttpError ? err : unauthorized('Não foi possível validar o login do Google.');
       });
       if (!profile.emailVerified) throw unauthorized('E-mail do Google não verificado.');

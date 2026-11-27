@@ -43,6 +43,8 @@ export const api = {
   login: (/** @type {string} */ email, /** @type {string} */ password) =>
     request('/auth/login', { method: 'POST', body: { email, password } }),
   loginGoogle: (/** @type {string} */ credential) => request('/auth/google', { method: 'POST', body: { credential } }),
+  loginGoogleAccessToken: (/** @type {string} */ accessToken) =>
+    request('/auth/google', { method: 'POST', body: { accessToken } }),
   logout: () => request('/auth/logout', { method: 'POST' }),
 
   home: () => request('/home'),

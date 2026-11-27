@@ -41,11 +41,18 @@ export async function startTestApp(options = {}) {
   const repos = createMemoryRepositories();
   const source = createMockSource();
   const mailer = createConsoleMailer();
+  /** @type {Array<[string, string | undefined]>} chamadas ao verificador do Google: [token, tipo] */
+  const googleCalls = [];
   const auth = createAuthService({
     users: repos.users,
     jwtSecret: config.jwtSecret,
     adminEmails: config.adminEmails,
-    verifyGoogle: options.googleProfile ? async () => /** @type {any} */ (options.googleProfile) : null,
+    verifyGoogle: options.googleProfile
+      ? async (token, kind) => {
+          googleCalls.push([token, kind]);
+          return /** @type {any} */ (options.googleProfile);
+        }
+      : null,
   });
   const catalog = createCatalogService({ repos, source });
   const notifications = createNotificationService({ users: repos.users, mailer, appUrl: 'http://test' });
@@ -86,6 +93,7 @@ export async function startTestApp(options = {}) {
     repos,
     source,
     mailer,
+    googleCalls,
     sync,
     client,
     close: () => new Promise((r) => /** @type {import('node:http').Server} */ (server).close(() => r(undefined))),
