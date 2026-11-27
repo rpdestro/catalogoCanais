@@ -103,11 +103,13 @@ img {
   width: 34px;
   height: 34px;
   background: var(--accent);
-  color: #fff;
-  font-weight: 900;
-  font-size: 22px;
-  border-radius: 4px;
-  transform: skewX(-6deg);
+  border-radius: 6px;
+}
+
+.brand__mark img {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .brand__text {
