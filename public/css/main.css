@@ -1137,6 +1137,13 @@ fieldset.field {
 }
 
 /* ---------- Responsivo ---------- */
+@media (max-width: 360px) {
+  .brand__prefix {
+    display: none;
+  }
+}
+
+
 @media (max-width: 860px) {
   .navbar {
     gap: 14px;
@@ -1147,8 +1154,12 @@ fieldset.field {
     padding-bottom: 10px;
   }
 
+  .brand {
+    min-width: 0;
+  }
+
   .brand__text {
-    display: none;
+    font-size: 16px;
   }
 
   .nav {
