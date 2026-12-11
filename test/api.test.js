@@ -17,7 +17,7 @@ describe('API', () => {
     assert.equal((await call('/api/health')).status, 200);
     const cfg = await call('/api/config');
     assert.equal(cfg.body.appName, 'Catálogo NoviDestro');
-    assert.equal(cfg.body.providers.length, 5);
+    assert.equal(cfg.body.providers.length, 9);
   });
 
   it('fluxo completo: setup do admin, cadastro de usuário, login com Google, permissões', async () => {
@@ -125,7 +125,7 @@ describe('API', () => {
 
     const top = await call('/api/top?type=movie');
     assert.equal(top.status, 200);
-    assert.equal(top.body.providers.length, 5);
+    assert.equal(top.body.providers.length, 9);
     assert.ok(top.body.providers[0].items.length > 0);
 
     assert.equal((await call('/api/top?type=xyz')).status, 400);

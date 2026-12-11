@@ -17,16 +17,17 @@
  * @property {string} color        cor de destaque na interface
  */
 
+/**
+ * Ordem = popularidade no Brasil (participação de mercado JustWatch, 3º tri/2026):
+ * Prime Video, Netflix, Disney+, HBO Max, Apple TV, Globoplay, Paramount+.
+ * Looke e AMC+ não aparecem no ranking e ficam por último.
+ *
+ * Atenção aos aliases: o nome é normalizado (sem espaços/símbolos), então "Apple TV+"
+ * viraria "appletv". No TMDB-BR a assinatura se chama "Apple TV" e a loja de aluguel
+ * "Apple TV Store" (outro id): nenhum alias aqui pode coincidir com a loja.
+ */
 /** @type {readonly Provider[]} */
 export const PROVIDERS = Object.freeze([
-  {
-    key: 'netflix',
-    name: 'Netflix',
-    tmdbId: 8,
-    aliases: ['Netflix'],
-    networkIds: [213],
-    color: '#e50914',
-  },
   {
     key: 'prime',
     name: 'Prime Video',
@@ -36,12 +37,52 @@ export const PROVIDERS = Object.freeze([
     color: '#00a8e1',
   },
   {
+    key: 'netflix',
+    name: 'Netflix',
+    tmdbId: 8,
+    aliases: ['Netflix'],
+    networkIds: [213],
+    color: '#e50914',
+  },
+  {
+    key: 'disney',
+    name: 'Disney+',
+    tmdbId: 337,
+    aliases: ['Disney Plus'],
+    networkIds: [2739],
+    color: '#113ccf',
+  },
+  {
     key: 'hbo',
     name: 'HBO Max',
     tmdbId: 1899,
     aliases: ['HBO Max', 'Max'],
     networkIds: [49, 3186],
     color: '#7b2ff7',
+  },
+  {
+    key: 'appletv',
+    name: 'Apple TV',
+    tmdbId: 350,
+    aliases: ['Apple TV', 'Apple TV Plus'],
+    networkIds: [2552],
+    color: '#a2aaad',
+  },
+  {
+    key: 'globoplay',
+    name: 'Globoplay',
+    tmdbId: 307,
+    aliases: ['Globoplay'],
+    networkIds: [3290],
+    color: '#fb0234',
+  },
+  {
+    key: 'paramount',
+    name: 'Paramount+',
+    tmdbId: 531,
+    aliases: ['Paramount Plus'],
+    networkIds: [4330, 5511],
+    color: '#0064ff',
   },
   {
     key: 'looke',

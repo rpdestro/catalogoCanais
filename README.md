@@ -1,6 +1,6 @@
 # Catálogo NoviDestro
 
-Aplicação web que acompanha diariamente os catálogos de **Netflix, Prime Video, HBO Max, Looke e AMC+** no Brasil,
+Aplicação web que acompanha diariamente os catálogos de **Prime Video, Netflix, Disney+, HBO Max, Apple TV, Globoplay, Paramount+, Looke e AMC+** no Brasil,
 detecta **títulos que entraram e saíram**, mostra **lançamentos**, **prévias** e os **mais vistos por plataforma**,
 e envia **e-mail** aos usuários cadastrados quando há novidades.
 
